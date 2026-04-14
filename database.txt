@@ -1,0 +1,78 @@
+-- Create and use database
+CREATE DATABASE alumni;
+USE alumni;
+
+-- Table 1: User Registration
+CREATE TABLE register (
+    username VARCHAR(30) PRIMARY KEY,
+    password VARCHAR(30),
+    contact VARCHAR(12),
+    email VARCHAR(30),
+    address VARCHAR(40),
+    course_name VARCHAR(50),
+    institute_name VARCHAR(50),
+    pass_out_year VARCHAR(20),
+    company_name VARCHAR(60)
+);
+
+-- Table 2: Institute Details
+CREATE TABLE institute (
+    institute_name VARCHAR(50),
+    contact VARCHAR(12),
+    email VARCHAR(30),
+    address VARCHAR(40),
+    description VARCHAR(300)
+);
+
+-- Table 3: Donation Records
+CREATE TABLE donation (
+    alumni_name VARCHAR(30),
+    institute_name VARCHAR(130),
+    donate_amount VARCHAR(30),
+    donate_date VARCHAR(30),
+    description VARCHAR(60),
+    card_no VARCHAR(20),
+    cvv_no VARCHAR(6)
+);
+
+-- Table 4: Events
+CREATE TABLE events (
+    institute_name VARCHAR(130),
+    event_name VARCHAR(40),
+    event_date VARCHAR(40),
+    description VARCHAR(240)
+);
+
+-- Table 5: Jobs
+CREATE TABLE jobs (
+    company_name VARCHAR(40),
+    skills VARCHAR(140),
+    job_description VARCHAR(140),
+    salary VARCHAR(20),
+    end_date VARCHAR(30)
+);
+
+-- Table 6: Feedback
+CREATE TABLE feedback (
+    alumni_name VARCHAR(40),
+    feedback VARCHAR(200),
+    feedback_date VARCHAR(30)
+);
+
+-- Table 7: Success Stories
+CREATE TABLE stories (
+    alumni_name VARCHAR(40),
+    instutute_name VARCHAR(40),
+    story_desc VARCHAR(300)
+);
+
+-- Table 8: Messages (FIXED VERSION)
+-- Added sender_role column to identify if message came from 'student' or 'admin'
+CREATE TABLE messages (
+    sender VARCHAR(50),
+    receiver VARCHAR(50),
+    subject VARCHAR(300),
+    message VARCHAR(600),
+    msg_date VARCHAR(30),
+    sender_role VARCHAR(20)   -- ← NEW COLUMN (values: 'student', 'admin', 'alumni')
+);
